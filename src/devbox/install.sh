@@ -112,7 +112,7 @@ pin_user() {
         chown "${user}:${group}" "${home}/.cache"
     fi
     # Make the path traversable for all users so non-owner users can read
-    # the pinned version (e.g. the test runner as vscode checking root's cache).
+    # the pinned version (e.g. a test runner checking root's cache).
     chmod o+x "${home}" "${home}/.cache"
     mkdir -p "${home}/.cache/devbox"
     printf '%s\n' "${VERSION}" > "${home}/.cache/devbox/current-version"
