@@ -16,6 +16,7 @@ jobs:
           - color
           - hello
           - truenas-cli
+          - devbox
         baseImage:
           - debian:latest
           - ubuntu:latest
@@ -42,6 +43,7 @@ jobs:
           - pmx-cli
           - cursor-agent
           - atuin
+          - devbox
     steps:
       - uses: actions/checkout@v4
 

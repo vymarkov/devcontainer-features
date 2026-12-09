@@ -1,0 +1,19 @@
+{
+    "id": "devbox",
+    "version": "1.0.0",
+    "name": "Devbox",
+    "documentationURL": "https://www.jetify.com/docs/devbox/",
+    "description": "Installs the pinned Devbox launcher and pins the Devbox runtime version for the container user. Devbox needs Nix at runtime.",
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "0.23.0",
+                "0.22.0",
+                "0.21.0"
+            ],
+            "default": "0.23.0",
+            "description": "Devbox GitHub release tag without the leading 'v' (e.g. 0.23.0). Must be pinned; 'latest' is not supported. Used for both the launcher and the runtime version."
+        }
+    }
+}

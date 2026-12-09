@@ -6,7 +6,7 @@
 
 ## Example Contents
 
-This repository contains a _collection_ of Features - `hello`, `color`, `truenas-cli`, `pmx-cli`, `cursor-agent`, and `atuin`. Each sub-section below shows a sample `devcontainer.json` alongside example usage of the Feature.
+This repository contains a _collection_ of Features - `hello`, `color`, `truenas-cli`, `pmx-cli`, `cursor-agent`, `atuin`, and `devbox`. Each sub-section below shows a sample `devcontainer.json` alongside example usage of the Feature.
 
 ### `hello`
 
@@ -49,6 +49,29 @@ $ color
 
 my favorite color is green
 ```
+
+### `devbox`
+
+Installs the pinned [Devbox](https://www.jetify.com/devbox/) launcher and pins
+the Devbox runtime version for the container user. Devbox needs
+[Nix](https://nixos.org/) with flakes at runtime; this Feature does not install
+Nix, so provide it in your image.
+
+```jsonc
+{
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+        "ghcr.io/vymarkov/devcontainer-features/devbox:1": {
+            "version": "0.23.0"
+        }
+    }
+}
+```
+
+The version is pinned on purpose: `latest` is rejected. Since Devbox 0.19.0 the
+release binary is a launcher, so the Feature writes
+`~/.cache/devbox/current-version` for the container user instead of relying on
+whatever release is newest.
 
 ### `truenas-cli`
 

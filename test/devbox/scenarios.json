@@ -1,0 +1,20 @@
+{
+    "pinned_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "remoteUser": "vscode",
+        "features": {
+            "devbox": {
+                "version": "0.23.0"
+            }
+        }
+    },
+    "older_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "remoteUser": "vscode",
+        "features": {
+            "devbox": {
+                "version": "0.22.0"
+            }
+        }
+    }
+}
