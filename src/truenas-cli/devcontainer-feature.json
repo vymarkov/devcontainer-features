@@ -1,6 +1,6 @@
 {
     "id": "truenas-cli",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "TrueNAS CLI",
     "documentationURL": "https://github.com/truenas/api_client",
     "description": "Installs the official TrueNAS websocket API client (midclt) for calling TrueNAS middleware from a remote host.",
