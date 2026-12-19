@@ -16,5 +16,6 @@ check "install tree exists" bash -c "test -f /usr/local/lib/cursor-agent/cursor-
 check "agent --version runs" bash -c "agent --version"
 check "VERSION file recorded" bash -c "test -s /usr/local/lib/cursor-agent/VERSION"
 check "oncreate helper installed" bash -c "test -x /usr/local/share/cursor-agent-feature/oncreate.sh"
+check "install left no root-owned ~/.cursor" bash -c "sudo test ! -e /root/.cursor"
 
 reportResults

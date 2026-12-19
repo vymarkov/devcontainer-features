@@ -119,5 +119,9 @@ if ! command -v agent >/dev/null 2>&1; then
 fi
 
 echo "Installed: $(command -v agent) ($(command -v cursor-agent))"
-agent --version || true
+# The CLI writes ~/.cursor on first run. Image builds often set HOME to the
+# remote user's home, so as root this would leave root-owned files there that
+# the user cannot later move or delete. Run it with a throwaway HOME.
+mkdir -p "${TMP_DIR}/home"
+HOME="${TMP_DIR}/home" agent --version || true
 echo "(*) Done!"

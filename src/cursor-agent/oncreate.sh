@@ -29,7 +29,9 @@ if [ -d "${CURSOR_DIR}" ] && [ ! -L "${CURSOR_DIR}" ]; then
     if [ -d "${CURSOR_DIR}.old" ]; then
         maybe_sudo rm -rf "${CURSOR_DIR}.old"
     fi
-    mv "${CURSOR_DIR}" "${CURSOR_DIR}.old"
+    # sudo: images built before this fix ship a root-owned ~/.cursor, and on
+    # overlayfs mv copies then deletes, which fails for a non-root user.
+    maybe_sudo mv "${CURSOR_DIR}" "${CURSOR_DIR}.old"
 
     # If volume is empty, migrate previous contents into it
     if [ -z "$(ls -A "${MOUNT_CURSOR_DIR}" 2>/dev/null || true)" ]; then
