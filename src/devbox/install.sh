@@ -23,7 +23,9 @@ fi
 export DEBIAN_FRONTEND=noninteractive
 
 apt_get_update() {
-    if [ "$(find /var/lib/apt/lists/* 2>/dev/null | wc -l)" = "0" ]; then
+    # Look for package indexes, not any file: debian:latest ships *_InRelease files
+    # in the lists dir, so a "dir is empty" check skips the update and installs fail.
+    if [ "$(ls /var/lib/apt/lists/*_Packages* 2>/dev/null | wc -l)" = "0" ]; then
         echo "Running apt-get update..."
         apt-get update -y
     fi

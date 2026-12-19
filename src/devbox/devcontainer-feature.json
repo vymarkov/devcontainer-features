@@ -1,6 +1,6 @@
 {
     "id": "devbox",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Devbox",
     "documentationURL": "https://www.jetify.com/docs/devbox/",
     "description": "Installs the pinned Devbox launcher and pins the Devbox runtime version for the container user. Devbox needs Nix at runtime.",
